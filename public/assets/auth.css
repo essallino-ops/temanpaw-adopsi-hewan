@@ -1,0 +1,25 @@
+.form-wrap {
+    max-width: 520px;
+    margin: 30px auto;
+}
+
+.form-card {
+    padding: 30px;
+    box-shadow: var(--shadow);
+}
+
+.form-card h1 {
+    font: 800 27px Manrope;
+    margin: 0 0 7px;
+}
+
+.form-card>p {
+    color: var(--muted);
+    line-height: 1.55;
+}
+
+@media(max-width:620px) {
+    .form-card {
+        padding: 23px;
+    }
+}

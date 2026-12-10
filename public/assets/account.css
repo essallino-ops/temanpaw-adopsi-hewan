@@ -1,0 +1,378 @@
+.profile-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 30px 34px;
+    margin-bottom: 22px;
+    border: 1px solid #dfe9df;
+    border-radius: 24px;
+    background: linear-gradient(115deg, #edf4ec, #f7f4e9);
+}
+
+.profile-identity {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.profile-avatar {
+    display: grid;
+    width: 76px;
+    height: 76px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 5px solid #fff;
+    border-radius: 50%;
+    background: #d9e8da;
+    color: var(--green);
+    font: 800 25px Manrope, sans-serif;
+    box-shadow: 0 5px 18px #27443212;
+}
+
+.profile-banner .eyebrow {
+    margin: 0 0 5px;
+}
+
+.profile-banner h1 {
+    margin: 0;
+    font: 800 clamp(24px, 3vw, 32px) Manrope, sans-serif;
+    letter-spacing: -0.8px;
+}
+
+.profile-email {
+    margin: 6px 0 0;
+    color: var(--muted);
+}
+
+.profile-logout {
+    flex: 0 0 auto;
+}
+
+.profile-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.profile-stat {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 13px;
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    background: #fff;
+}
+
+.profile-stat-icon {
+    display: grid;
+    grid-row: span 2;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 13px;
+    background: var(--mint);
+    font-size: 19px;
+}
+
+.profile-stat-label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.profile-stat strong {
+    margin-top: 2px;
+    font: 800 24px Manrope, sans-serif;
+}
+
+.profile-applications {
+    padding: 25px;
+}
+
+.profile-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.profile-section-heading .eyebrow {
+    margin: 0 0 4px;
+}
+
+.profile-section-heading h2,
+.review-intro h2 {
+    margin: 0;
+    font: 800 21px Manrope, sans-serif;
+}
+
+.profile-empty {
+    display: grid;
+    justify-items: center;
+    padding: 34px 18px;
+    border: 1px dashed #dce5dc;
+    border-radius: 17px;
+    background: #fbfcfa;
+    text-align: center;
+}
+
+.profile-empty-icon {
+    display: grid;
+    width: 54px;
+    height: 54px;
+    place-items: center;
+    border-radius: 17px;
+    background: var(--mint);
+    font-size: 25px;
+}
+
+.profile-empty h3 {
+    margin: 14px 0 5px;
+    font: 700 17px Manrope, sans-serif;
+}
+
+.profile-empty p {
+    margin: 0 0 17px;
+    color: var(--muted);
+}
+
+.application-card {
+    padding: 19px 20px;
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    background: #fff;
+}
+
+.application-card + .application-card {
+    margin-top: 12px;
+}
+
+.application-card-top,
+.application-pet {
+    display: flex;
+    align-items: center;
+}
+
+.application-card-top {
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.application-pet {
+    gap: 12px;
+}
+
+.application-pet-icon {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 14px;
+    background: #f3eee5;
+    font-size: 25px;
+}
+
+.application-pet h3 {
+    margin: 0;
+    font: 700 17px Manrope, sans-serif;
+}
+
+.application-pet p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.application-status {
+    padding: 7px 11px;
+    border-radius: 99px;
+    background: #fff0d5;
+    color: #926222;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.application-status.status-disetujui {
+    background: var(--mint);
+    color: var(--green);
+}
+
+.application-status.status-ditolak {
+    background: #fff0ee;
+    color: #a8453d;
+}
+
+.application-status.status-needs-info {
+    background: #eaf1ff;
+    color: #365a91;
+}
+
+.application-review-note {
+    margin: 14px 0 0 5px;
+    padding: 13px 15px;
+    border: 1px solid #dce8f7;
+    border-radius: 13px;
+    background: #f5f8fd;
+    color: var(--ink);
+}
+
+.application-review-note strong { font-size: 13px; }
+.application-review-note p { margin: 5px 0 0; color: var(--muted); line-height: 1.55; white-space: pre-wrap; }
+.adopter-response-form { display: grid; gap: 12px; margin: 14px 0 0 5px; }
+.adopter-response-form textarea { min-height: 105px; }
+.adopter-response-form .button { justify-self: start; }
+
+.application-progress {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin: 18px 0 0 5px;
+    padding: 13px 14px;
+    border-radius: 13px;
+    background: #f7f8f5;
+}
+
+.progress-dot {
+    display: grid;
+    width: 25px;
+    height: 25px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff0d5;
+    color: #926222;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.application-progress.complete .progress-dot {
+    background: var(--green);
+    color: #fff;
+}
+
+.application-progress.stopped .progress-dot {
+    background: #fff0ee;
+    color: #a8453d;
+}
+
+.application-progress strong {
+    font-size: 13px;
+}
+
+.application-progress p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.application-card > .muted-link {
+    display: inline-block;
+    margin: 13px 0 0 14px;
+}
+
+.review-panel {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.9fr) minmax(280px, 1.1fr);
+    gap: 26px;
+    align-items: start;
+    padding: 25px;
+}
+
+.review-intro {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.review-icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 13px;
+    background: #fff2df;
+    color: #a66c24;
+    font-size: 20px;
+}
+
+.review-intro .eyebrow {
+    margin: 1px 0 6px;
+}
+
+.review-intro h2 {
+    font-size: 18px;
+}
+
+.review-intro .subtle {
+    margin-top: 7px;
+    line-height: 1.5;
+}
+
+.review-form {
+    width: 100%;
+}
+
+.review-form .field:first-child {
+    margin-top: 0;
+}
+
+.review-form textarea {
+    min-height: 82px;
+}
+
+@media (max-width: 760px) {
+    .review-panel {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 620px) {
+    .profile-banner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 23px;
+    }
+
+    .profile-identity {
+        align-items: flex-start;
+        gap: 13px;
+    }
+
+    .profile-avatar {
+        width: 58px;
+        height: 58px;
+        font-size: 20px;
+    }
+
+    .profile-summary {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .profile-stat {
+        padding: 14px 16px;
+    }
+
+    .profile-applications,
+    .review-panel {
+        padding: 18px;
+    }
+
+    .profile-section-heading {
+        align-items: flex-start;
+    }
+
+    .application-card-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

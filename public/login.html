@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>
+            Sign in — TemanPaw
+        </title>
+        <link rel="stylesheet" href="/assets/base.css">
+        <link rel="stylesheet" href="/assets/auth.css">
+        <script type="module" src="/assets/auth.js">
+        </script>
+    </head>
+    <body>
+        <header>
+            <div class="shell header-inner">
+                <a class="brand" href="/">
+                    <span class="paw">
+                        🐾
+                    </span>
+                    temanpaw
+                </a>
+                <nav class="nav">
+                    <a href="/search.html">
+                        Find a pet
+                    </a>
+                </nav>
+                <div class="right" id="authArea">
+                </div>
+            </div>
+        </header>
+        <main class="main">
+            <div class="form-wrap">
+                <form class="form-card" id="loginForm">
+                    <div class="eyebrow">
+                        Welcome back
+                    </div>
+                    <h1>
+                        Sign in to TemanPaw
+                    </h1>
+                    <p>
+                        Track your adoption applications and updates.
+                    </p>
+                    <div id="message" role="alert">
+                    </div>
+                    <label class="field">
+                        <span>
+                            Email address
+                        </span>
+                        <input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com">
+                    </label>
+                    <label class="field">
+                        <span>
+                            Password
+                        </span>
+                        <input name="password" type="password" required autocomplete="current-password" placeholder="Password">
+                    </label>
+                    <button class="button full" type="submit">
+                        Sign in
+                    </button>
+                    <p>
+                        Don’t have an account?
+                        <a class="muted-link" href="/register.html">
+                            Sign up
+                        </a>
+                    </p>
+                </form>
+            </div>
+        </main>
+        <div class="toast" id="toast">
+        </div>
+    </body>
+</html>

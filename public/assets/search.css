@@ -1,0 +1,137 @@
+.filters {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 19px;
+    flex-wrap: wrap;
+}
+
+.search {
+    flex: 1;
+    min-width: 210px;
+    position: relative;
+}
+
+.search input {
+    width: 100%;
+    padding: 12px 14px 12px 40px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.search:before {
+    content: '⌕';
+    position: absolute;
+    left: 15px;
+    top: 8px;
+    color: #819087;
+    font-size: 22px;
+}
+
+.filter {
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+}
+
+.filter:focus {
+    border-color: #8caf96;
+}
+
+.chips {
+    display: flex;
+    gap: 8px;
+}
+
+.chip {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    padding: 10px 16px;
+    color: #64746b;
+}
+
+.chip.active {
+    background: var(--green);
+    color: #fff;
+    border-color: var(--green);
+}
+
+.page-head {
+    margin: 5px 0 25px;
+}
+
+.page-head h1 {
+    font: 800 32px Manrope;
+    margin: 5px 0;
+}
+
+dialog {
+    width: min(500px,calc(100% - 30px));
+    border: 0;
+    border-radius: 18px;
+    padding: 25px;
+    color: var(--ink);
+    box-shadow: 0 20px 70px #15251d40;
+}
+
+dialog::backdrop {
+    background: #18251f83;
+}
+
+.adoption-application-dialog {
+    max-height: 88vh;
+    overflow-y: auto;
+}
+
+.adoption-application-form .application-guidance {
+    margin: 10px 0 16px;
+    padding: 11px 13px;
+    border-radius: 11px;
+    background: #f3f7f1;
+    color: #5d6f63;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.adoption-application-form textarea {
+    min-height: 76px;
+}
+
+.agreement-field {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 13px;
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.agreement-field input {
+    width: 18px;
+    min-width: 18px;
+    min-height: 18px;
+    height: 18px;
+    margin: 2px 0 0;
+    accent-color: var(--green);
+}
+
+dialog h2 {
+    font: 800 23px Manrope;
+    margin: 0 0 6px;
+}
+
+dialog p {
+    color: var(--muted);
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 18px;
+}

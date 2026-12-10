@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta name="description" content="Find a loving animal companion with TemanPaw.">
+        <title>
+            TemanPaw — Find your new companion
+        </title>
+        <link rel="stylesheet" href="/assets/base.css">
+        <link rel="stylesheet" href="/assets/pets.css">
+        <link rel="stylesheet" href="/assets/pet-details.css">
+        <link rel="stylesheet" href="/assets/home.css">
+        <script type="module" src="/assets/home.js">
+        </script>
+    </head>
+    <body>
+        <header>
+            <div class="shell header-inner">
+                <a class="brand" href="/">
+                    <span class="paw">
+                        🐾
+                    </span>
+                    temanpaw
+                </a>
+                <nav class="nav">
+                    <a href="/search.html">
+                        Find a pet
+                    </a>
+                </nav>
+                <div class="right" id="authArea">
+                </div>
+            </div>
+        </header>
+        <main class="main">
+            <section class="hero">
+                <div class="hero-copy">
+                    <div class="eyebrow">
+                        Your new best friend is waiting
+                    </div>
+                    <h1>
+                        A loving home starts here.
+                    </h1>
+                    <p>
+                        Find a furry friend who feels right for you. Every adoption gives an animal a chance at a happier life.
+                    </p>
+                    <a class="button" href="/search.html">
+                        Meet your new friend
+                        <span>
+                            ↗
+                        </span>
+                    </a>
+                </div>
+            </section>
+            <div class="section-head">
+                <div>
+                    <h2>
+                        Meet the animals
+                    </h2>
+                    <p>
+                        Wonderful companions ready for a new home.
+                    </p>
+                </div>
+                <a class="muted-link" href="/search.html">
+                    View all →
+                </a>
+            </div>
+            <div class="grid" id="featuredPets">
+                <div class="empty">
+                    Loading available pets…
+                </div>
+            </div>
+            <section class="feedback">
+                <div class="section-head">
+                    <div>
+                        <div class="eyebrow">
+                            TemanPaw family stories
+                        </div>
+                        <h2>
+                            Stories from their new homes
+                        </h2>
+                    </div>
+                    <a class="button secondary" href="/account.html">Write a review</a>
+                </div>
+                <div class="feedback-grid" id="reviews">
+                    <article class="quote review-empty">
+                        <span class="review-empty-icon" aria-hidden="true">✦</span>
+                        <div>
+                            <h3>No reviews yet</h3>
+                            <p>Adoption stories will appear here when families share them.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+            <div class="steps">
+                <div class="step">
+                    <span class="step-icon">
+                        🔎
+                    </span>
+                    <div>
+                        <strong>
+                            1. Find a friend
+                        </strong>
+                        <small>
+                            Choose a companion who feels right
+                        </small>
+                    </div>
+                </div>
+                <div class="step">
+                    <span class="step-icon">
+                        📝
+                    </span>
+                    <div>
+                        <strong>
+                            2. Apply to adopt
+                        </strong>
+                        <small>
+                            Tell us about your home and plans
+                        </small>
+                    </div>
+                </div>
+                <div class="step">
+                    <span class="step-icon">
+                        🏡
+                    </span>
+                    <div>
+                        <strong>
+                            3. Welcome them home
+                        </strong>
+                        <small>
+                            Our team will be in touch
+                        </small>
+                    </div>
+                </div>
+            </div>
+            <footer class="footer">
+                <span>
+                    © TemanPaw · Every friend deserves a home.
+                </span>
+                <span>
+                    Local development demo
+                </span>
+            </footer>
+        </main>
+        <dialog class="pet-details-dialog" id="petDetailsDialog" aria-labelledby="petDetailsName">
+            <div class="pet-details-layout">
+                <div class="pet-details-visual">
+                    <img id="petDetailsImage" alt="" hidden>
+                    <span id="petDetailsEmoji" aria-hidden="true">🐾</span>
+                </div>
+                <div class="pet-details-copy">
+                    <div class="pet-details-heading">
+                        <p class="eyebrow" id="petDetailsType"></p>
+                        <button class="dialog-close" id="closePetDetails" type="button" aria-label="Close">×</button>
+                    </div>
+                    <h2 id="petDetailsName"></h2>
+                    <p class="pet-details-facts" id="petDetailsFacts"></p>
+                    <p class="pet-details-location" id="petDetailsLocation"></p>
+                    <p class="pet-details-description" id="petDetailsDescription"></p>
+                    <button class="button" id="petDetailsApply" type="button" hidden>Apply to adopt</button>
+                </div>
+            </div>
+        </dialog>
+        <div class="toast" id="toast">
+        </div>
+    </body>
+</html>

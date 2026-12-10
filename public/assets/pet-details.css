@@ -1,0 +1,120 @@
+.pet-details-dialog {
+    width: min(780px, calc(100% - 24px));
+    max-height: 88vh;
+    padding: 0;
+    overflow: auto;
+    border: 0;
+    border-radius: 22px;
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 24px 80px #15251d40;
+}
+
+.pet-details-dialog::backdrop {
+    background: #16231dc2;
+    backdrop-filter: blur(4px);
+}
+
+.pet-details-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.pet-details-visual {
+    display: grid;
+    min-height: 380px;
+    place-items: center;
+    overflow: hidden;
+    background: #e9f2eb;
+}
+
+.pet-details-visual img {
+    width: 100%;
+    height: 100%;
+    min-height: 380px;
+    object-fit: cover;
+}
+
+.pet-details-visual > span {
+    font-size: 130px;
+    filter: drop-shadow(0 12px 9px #533d2b20);
+}
+
+.pet-details-copy {
+    padding: 27px;
+}
+
+.pet-details-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.pet-details-heading .eyebrow {
+    margin: 0;
+    color: var(--green);
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.pet-details-heading .dialog-close {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    position: static;
+    flex: 0 0 auto;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--mint);
+    color: var(--green);
+    font-size: 23px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.pet-details-copy h2 {
+    margin: 12px 0 8px;
+    font: 800 27px Manrope, sans-serif;
+}
+
+.pet-details-facts,
+.pet-details-location {
+    margin: 7px 0;
+    color: var(--muted);
+}
+
+.pet-details-location::before {
+    content: '⌖ ';
+    color: var(--green);
+}
+
+.pet-details-description {
+    margin: 19px 0 23px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.pet-details-dialog [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 620px) {
+    .pet-details-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .pet-details-visual,
+    .pet-details-visual img {
+        min-height: 250px;
+        max-height: 38vh;
+    }
+
+    .pet-details-copy {
+        padding: 21px;
+    }
+}

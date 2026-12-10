@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>
+            Sign up — TemanPaw
+        </title>
+        <link rel="stylesheet" href="/assets/base.css">
+        <link rel="stylesheet" href="/assets/auth.css">
+        <script type="module" src="/assets/auth.js">
+        </script>
+    </head>
+    <body>
+        <header>
+            <div class="shell header-inner">
+                <a class="brand" href="/">
+                    <span class="paw">
+                        🐾
+                    </span>
+                    temanpaw
+                </a>
+                <nav class="nav">
+                    <a href="/search.html">
+                        Find a pet
+                    </a>
+                </nav>
+                <div class="right" id="authArea">
+                </div>
+            </div>
+        </header>
+        <main class="main">
+            <div class="form-wrap">
+                <form class="form-card" id="registerForm">
+                    <div class="eyebrow">
+                        Start your adoption journey
+                    </div>
+                    <h1>
+                        Create your TemanPaw account
+                    </h1>
+                    <p>
+                        Sign up to save and track your adoption applications.
+                    </p>
+                    <div id="message" role="alert">
+                    </div>
+                    <label class="field">
+                        <span>
+                            Full name
+                        </span>
+                        <input name="name" required minlength="2" maxlength="80" autocomplete="name" placeholder="Your name">
+                    </label>
+                    <label class="field">
+                        <span>
+                            Email address
+                        </span>
+                        <input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com">
+                    </label>
+                    <label class="field">
+                        <span>
+                            Password
+                        </span>
+                        <input name="password" type="password" required minlength="10" maxlength="200" autocomplete="new-password" placeholder="At least 10 characters">
+                    </label>
+                    <button class="button full" type="submit">
+                        Create account
+                    </button>
+                    <p>
+                        Already have an account?
+                        <a class="muted-link" href="/login.html">
+                            Sign in
+                        </a>
+                    </p>
+                </form>
+            </div>
+        </main>
+        <div class="toast" id="toast">
+        </div>
+    </body>
+</html>

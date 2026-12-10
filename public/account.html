@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Adopter profile — TemanPaw</title>
+        <link rel="stylesheet" href="/assets/base.css">
+        <link rel="stylesheet" href="/assets/dashboard.css">
+        <link rel="stylesheet" href="/assets/account.css">
+        <script type="module" src="/assets/account.js"></script>
+    </head>
+    <body>
+        <header>
+            <div class="shell header-inner">
+                <a class="brand" href="/">
+                    <span class="paw">🐾</span>
+                    temanpaw
+                </a>
+                <nav class="nav">
+                    <a href="/search.html">Find a pet</a>
+                </nav>
+                <div class="right" id="authArea"></div>
+            </div>
+        </header>
+
+        <main class="main account-page">
+            <section class="profile-banner">
+                <div class="profile-identity">
+                    <div class="profile-avatar" id="profileInitials" aria-hidden="true">🐾</div>
+                    <div>
+                        <p class="eyebrow">Your TemanPaw profile</p>
+                        <h1 id="welcome">My profile</h1>
+                    <p class="profile-email" id="profileEmail"></p>
+                    </div>
+                </div>
+                <button class="button profile-logout" data-logout>Sign out</button>
+            </section>
+
+            <section class="profile-summary" aria-label="Adoption summary">
+                <article class="profile-stat">
+                    <span class="profile-stat-icon">📨</span>
+                    <span class="profile-stat-label">Total applications</span>
+                    <strong id="totalApplications">0</strong>
+                </article>
+                <article class="profile-stat">
+                    <span class="profile-stat-icon">⏳</span>
+                    <span class="profile-stat-label">Under review</span>
+                    <strong id="pendingApplications">0</strong>
+                </article>
+                <article class="profile-stat">
+                    <span class="profile-stat-icon">🏡</span>
+                    <span class="profile-stat-label">Approved</span>
+                    <strong id="approvedApplications">0</strong>
+                </article>
+            </section>
+
+            <section class="panel profile-applications">
+                <div class="profile-section-heading">
+                    <div>
+                        <p class="eyebrow">Your adoption journey</p>
+                        <h2>Application status</h2>
+                    </div>
+                    <a class="button secondary" href="/search.html">Find a friend</a>
+                </div>
+                <div id="applications" aria-live="polite">
+                    <p class="subtle">Loading applications…</p>
+                </div>
+            </section>
+
+            <section class="panel review-panel" id="reviewSection">
+                <div class="review-intro">
+                    <span class="review-icon">✦</span>
+                    <div>
+                        <p class="eyebrow">Good stories are worth sharing</p>
+                        <h2>Share your adoption story</h2>
+                        <p class="subtle" id="reviewMessage">
+                            Once your application is approved, you can leave a review here.
+                        </p>
+                    </div>
+                </div>
+                <form id="reviewForm" class="review-form" hidden>
+                    <label class="field">
+                        <span>Rating</span>
+                        <select name="rating">
+                            <option value="5">★★★★★ — Excellent</option>
+                            <option value="4">★★★★☆ — Good</option>
+                            <option value="3">★★★☆☆ — Average</option>
+                            <option value="2">★★☆☆☆ — Below average</option>
+                            <option value="1">★☆☆☆☆ — Poor</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span>Your story</span>
+                        <textarea name="story" minlength="15" maxlength="1200" required
+                            placeholder="How was your experience adopting your new friend?"></textarea>
+                    </label>
+                    <button class="button" type="submit">Submit review</button>
+                </form>
+            </section>
+
+            <footer class="footer">
+                <span>© TemanPaw · Every friend deserves a home.</span>
+                <span>Your profile and applications are saved securely.</span>
+            </footer>
+        </main>
+
+        <div class="toast" id="toast"></div>
+    </body>
+</html>

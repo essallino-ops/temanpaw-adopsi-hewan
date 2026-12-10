@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>
+            Find a pet — TemanPaw
+        </title>
+        <link rel="stylesheet" href="/assets/base.css">
+        <link rel="stylesheet" href="/assets/pets.css">
+        <link rel="stylesheet" href="/assets/pet-details.css">
+        <link rel="stylesheet" href="/assets/search.css">
+        <script type="module" src="/assets/search.js">
+        </script>
+    </head>
+    <body>
+        <header>
+            <div class="shell header-inner">
+                <a class="brand" href="/">
+                    <span class="paw">
+                        🐾
+                    </span>
+                    temanpaw
+                </a>
+                <nav class="nav">
+                    <a href="/search.html">
+                        Find a pet
+                    </a>
+                </nav>
+                <div class="right" id="authArea">
+                </div>
+            </div>
+        </header>
+        <main class="main">
+            <div class="page-head">
+                <div class="eyebrow">
+                    A new friend is waiting
+                </div>
+                <h1 class="page-title">
+                    Find your new companion
+                </h1>
+                <p class="subtle">
+                    Search and filter to find the right match.
+                </p>
+            </div>
+            <div class="filters">
+                <label class="search">
+                    <input id="query" placeholder="Search by name, animal, or breed…" autocomplete="off">
+                </label>
+                <select id="location" class="filter">
+                    <option value="">
+                        All locations
+                    </option>
+                    <option>
+                        Jakarta
+                    </option>
+                    <option>
+                        Bandung
+                    </option>
+                    <option>
+                        Yogyakarta
+                    </option>
+                </select>
+                <select id="type" class="filter">
+                    <option value="">
+                        All animals
+                    </option>
+                    <option value="Kucing">Cat</option>
+                    <option value="Anjing">Dog</option>
+                    <option value="Kelinci">Rabbit</option>
+                    <option value="Burung">Bird</option>
+                    <option value="Hamster">Hamster</option>
+                    <option value="Marmut">Guinea pig</option>
+                    <option value="Kura-kura">Turtle</option>
+                    <option value="Lainnya">Other</option>
+                </select>
+            </div>
+            <p class="subtle" id="resultCount" aria-live="polite">
+            </p>
+            <div class="grid" id="petGrid">
+                <div class="empty">
+                    Loading pets…
+                </div>
+            </div>
+            <footer class="footer">
+                <span>
+                    © TemanPaw
+                </span>
+                <span>
+                    Every adoption begins with a hello.
+                </span>
+            </footer>
+        </main>
+        <dialog class="pet-details-dialog" id="petDetailsDialog" aria-labelledby="petDetailsName">
+            <div class="pet-details-layout">
+                <div class="pet-details-visual">
+                    <img id="petDetailsImage" alt="" hidden>
+                    <span id="petDetailsEmoji" aria-hidden="true">🐾</span>
+                </div>
+                <div class="pet-details-copy">
+                    <div class="pet-details-heading">
+                        <p class="eyebrow" id="petDetailsType"></p>
+                        <button class="dialog-close" id="closePetDetails" type="button" aria-label="Close">×</button>
+                    </div>
+                    <h2 id="petDetailsName"></h2>
+                    <p class="pet-details-facts" id="petDetailsFacts"></p>
+                    <p class="pet-details-location" id="petDetailsLocation"></p>
+                    <p class="pet-details-description" id="petDetailsDescription"></p>
+                    <button class="button" id="petDetailsApply" type="button" hidden>Apply to adopt</button>
+                </div>
+            </div>
+        </dialog>
+        <dialog id="applyDialog" class="adoption-application-dialog">
+            <form id="applyForm" class="adoption-application-form">
+                <h2>
+                    Apply to adopt
+                </h2>
+                <p id="applyPet">
+                </p>
+                <p class="application-guidance">
+                    Your answers help the team understand your plans and discuss a good match. No single answer automatically decides approval.
+                </p>
+                <input type="hidden" name="petId">
+                <label class="field">
+                    <span>
+                        Why are you interested in this pet, and what care do you plan to provide?
+                    </span>
+                    <textarea name="message" required minlength="15" maxlength="2000" placeholder="Share what you like about this pet and any care plans you want the team to know.">
+                    </textarea>
+                </label>
+                <label class="field">
+                    <span>About how long would the pet usually be home alone?</span>
+                    <select name="aloneTime" required>
+                        <option value="">Choose a typical day</option>
+                        <option>Under 2 hours</option>
+                        <option>2–4 hours</option>
+                        <option>4–8 hours</option>
+                        <option>More than 8 hours</option>
+                    </select>
+                </label>
+                <label class="field">
+                    <span>Are there other pets at home? How would you introduce them?</span>
+                    <textarea name="otherPets" required minlength="2" maxlength="800"
+                        placeholder="If there are no other pets, write “None”."></textarea>
+                </label>
+                <label class="field">
+                    <span>Where will the pet stay, and how will you make that space safe?</span>
+                    <textarea name="homeSetup" required minlength="10" maxlength="800"
+                        placeholder="Include any home or rental permission you need to check."></textarea>
+                </label>
+                <label class="field">
+                    <span>What is your plan for routine and veterinary care?</span>
+                    <textarea name="vetPlan" required minlength="10" maxlength="800"
+                        placeholder="For example: food, exercise or enrichment, checkups, and unexpected care costs."></textarea>
+                </label>
+                <label class="agreement-field">
+                    <input type="checkbox" name="householdAgreed" required>
+                    <span>Everyone involved in caring for this pet knows about and agrees with the adoption.</span>
+                </label>
+                <div class="dialog-actions">
+                    <button class="button secondary" type="button" id="cancelApply">
+                        Cancel
+                    </button>
+                    <button class="button" type="submit">
+                        Send application
+                    </button>
+                </div>
+            </form>
+        </dialog>
+        <div class="toast" id="toast">
+        </div>
+    </body>
+</html>

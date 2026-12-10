@@ -1,0 +1,23 @@
+.panel h2 {
+    font: 700 18px Manrope;
+    margin: 0 0 14px;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.table th,.table td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+}
+
+.table th {
+    color: #829087;
+    font-weight: 600;
+}
+

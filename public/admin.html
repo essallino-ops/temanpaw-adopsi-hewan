@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Admin dashboard — TemanPaw</title>
+        <link rel="stylesheet" href="/assets/base.css">
+        <link rel="stylesheet" href="/assets/dashboard.css">
+        <link rel="stylesheet" href="/assets/admin.css">
+        <link rel="stylesheet" href="/assets/pet-details.css">
+        <script type="module" src="/assets/admin.js"></script>
+    </head>
+    <body>
+        <header>
+            <div class="shell header-inner">
+                <a class="brand" href="/">
+                    <span class="paw">🐾</span>
+                    temanpaw
+                </a>
+                <nav class="nav">
+                    <a href="/search.html">View catalog</a>
+                    <a href="/admin.html">Dashboard</a>
+                </nav>
+                <div class="right" id="authArea"></div>
+            </div>
+        </header>
+
+        <main class="main admin-page">
+            <section class="admin-hero">
+                <div>
+                    <p class="eyebrow">TemanPaw management</p>
+                    <h1>Admin dashboard</h1>
+                    <p class="admin-hero-copy">
+                        Review adoption applications and help every animal find a home.
+                    </p>
+                </div>
+                <div class="admin-hero-actions">
+                    <a class="button admin-button-light" href="#petCatalog">Manage pets</a>
+                    <button class="button admin-button-outline" data-logout>Sign out</button>
+                </div>
+                <span class="admin-hero-paw" aria-hidden="true">🐾</span>
+            </section>
+
+            <section class="admin-stats" aria-label="TemanPaw overview">
+                <article class="admin-stat-card">
+                    <span class="admin-stat-icon available-icon">🐾</span>
+                    <div>
+                        <p>Pets available</p>
+                        <strong id="availableCount">—</strong>
+                    </div>
+                    <span class="admin-stat-note">in catalog</span>
+                </article>
+                <article class="admin-stat-card">
+                    <span class="admin-stat-icon pending-icon">📨</span>
+                    <div>
+                        <p>Needs review</p>
+                        <strong id="pendingCount">—</strong>
+                    </div>
+                    <span class="admin-stat-note">applications</span>
+                </article>
+                <article class="admin-stat-card">
+                    <span class="admin-stat-icon adopted-icon">🏡</span>
+                    <div>
+                        <p>Adopted</p>
+                        <strong id="adoptedCount">—</strong>
+                    </div>
+                    <span class="admin-stat-note">new families</span>
+                </article>
+                <article class="admin-stat-card">
+                    <span class="admin-stat-icon declined-icon">↩️</span>
+                    <div>
+                        <p>Declined</p>
+                        <strong id="declinedCount">—</strong>
+                    </div>
+                    <span class="admin-stat-note">applications</span>
+                </article>
+            </section>
+
+            <section class="panel admin-panel">
+                <div class="admin-section-heading">
+                    <div>
+                        <p class="eyebrow">Needs your attention</p>
+                        <h2>Pending applications</h2>
+                        <p class="subtle">Review care plans and choose a next step for each application.</p>
+                    </div>
+                    <span class="admin-section-icon">📋</span>
+                </div>
+                <div id="pendingApplications" class="admin-table-wrap">
+                    <p class="subtle">Loading applications…</p>
+                </div>
+            </section>
+
+            <section class="panel admin-panel">
+                <div class="admin-section-heading">
+                    <div>
+                        <p class="eyebrow">Waiting for a reply</p>
+                        <h2>More information requested</h2>
+                        <p class="subtle">These applications return to review after the adopter responds.</p>
+                    </div>
+                    <span class="admin-section-icon">💬</span>
+                </div>
+                <div id="followupApplications" class="admin-table-wrap">
+                    <p class="subtle">Loading follow-ups…</p>
+                </div>
+            </section>
+
+            <section class="panel admin-panel">
+                <div class="admin-section-heading">
+                    <div>
+                        <p class="eyebrow">Adoption complete</p>
+                        <h2>Approved adoptions</h2>
+                        <p class="subtle">Applications you have approved.</p>
+                    </div>
+                    <span class="admin-section-icon">🏡</span>
+                </div>
+                <div id="approvedApplications" class="admin-table-wrap">
+                    <p class="subtle">Loading approved applications…</p>
+                </div>
+            </section>
+
+            <section class="panel admin-panel">
+                <div class="admin-section-heading">
+                    <div>
+                        <p class="eyebrow">Decision history</p>
+                        <h2>Declined applications</h2>
+                        <p class="subtle">Applications you have declined. These pets return to the available catalog.</p>
+                    </div>
+                    <span class="admin-section-icon">↩️</span>
+                </div>
+                <div id="declinedApplications" class="admin-table-wrap">
+                    <p class="subtle">Loading declined applications…</p>
+                </div>
+            </section>
+
+            <section class="panel admin-panel" id="petCatalog">
+                <div class="admin-section-heading inventory-heading">
+                    <div>
+                        <p class="eyebrow">Your furry friends</p>
+                        <h2>Pet catalog</h2>
+                        <p class="subtle">Update the pet details shown in search.</p>
+                    </div>
+                    <button class="button" id="addPetButton">＋ Add a pet</button>
+                </div>
+                <label class="admin-search">
+                    <span aria-hidden="true">⌕</span>
+                    <input id="petSearch" type="search" placeholder="Search by name, animal, or location…">
+                </label>
+                <div id="petTable" class="admin-table-wrap">
+                    <p class="subtle">Loading catalog…</p>
+                </div>
+            </section>
+
+            <section class="panel admin-panel" id="approvedPets">
+                <div class="admin-section-heading">
+                    <div>
+                        <p class="eyebrow">Found a home</p>
+                        <h2>Approved pets</h2>
+                        <p class="subtle">Pets whose adoption applications have been approved.</p>
+                    </div>
+                    <span class="admin-section-icon">🏡</span>
+                </div>
+                <label class="admin-search">
+                    <span aria-hidden="true">⌕</span>
+                    <input id="adoptedPetSearch" type="search" placeholder="Search approved pets…">
+                </label>
+                <div id="adoptedPetTable" class="admin-table-wrap">
+                    <p class="subtle">Loading approved pets…</p>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <span>TemanPaw data is saved in a local database.</span>
+                <span>© TemanPaw</span>
+            </footer>
+        </main>
+
+        <dialog id="followupDialog" class="review-dialog" aria-labelledby="followupTitle">
+            <form id="followupForm">
+                <div class="dialog-heading">
+                    <div>
+                        <p class="eyebrow">Adopter follow-up</p>
+                        <h2 id="followupTitle">Request more information</h2>
+                    </div>
+                    <button class="dialog-close" id="closeFollowupDialog" type="button" aria-label="Close">×</button>
+                </div>
+                <input type="hidden" name="applicationId">
+                <p class="subtle">Write a clear, kind question. The adopter will see it in their profile.</p>
+                <label class="field">
+                    <span>What would you like to clarify?</span>
+                    <textarea name="reviewNote" required minlength="5" maxlength="1000"
+                        placeholder="For example, ask how they plan to introduce the pet to the animals already at home."></textarea>
+                </label>
+                <p class="admin-form-message" id="followupMessage" role="alert"></p>
+                <div class="dialog-actions">
+                    <button class="button secondary" id="cancelFollowup" type="button">Cancel</button>
+                    <button class="button" id="sendFollowup" type="submit">Send request</button>
+                </div>
+            </form>
+        </dialog>
+
+        <dialog class="pet-details-dialog" id="petDetailsDialog" aria-labelledby="petDetailsName">
+            <div class="pet-details-layout">
+                <div class="pet-details-visual">
+                    <img id="petDetailsImage" alt="" hidden>
+                    <span id="petDetailsEmoji" aria-hidden="true">🐾</span>
+                </div>
+                <div class="pet-details-copy">
+                    <div class="pet-details-heading">
+                        <p class="eyebrow" id="petDetailsType"></p>
+                        <button class="dialog-close" id="closePetDetails" type="button" aria-label="Close">×</button>
+                    </div>
+                    <h2 id="petDetailsName"></h2>
+                    <p class="pet-details-facts" id="petDetailsFacts"></p>
+                    <p class="pet-details-location" id="petDetailsLocation"></p>
+                    <p class="pet-details-description" id="petDetailsDescription"></p>
+                    <button class="button" id="petDetailsApply" type="button" hidden>Apply to adopt</button>
+                </div>
+            </div>
+        </dialog>
+
+        <dialog class="pet-dialog" id="petDialog">
+            <form id="petForm" class="admin-pet-form">
+                <div class="dialog-heading">
+                    <div>
+                        <p class="eyebrow">Pet details</p>
+                        <h2 id="petDialogTitle">Add a pet</h2>
+                    </div>
+                    <button class="dialog-close" id="closePetDialog" type="button" aria-label="Close">×</button>
+                </div>
+                <input name="id" type="hidden">
+                <div class="pet-form-grid">
+                    <label class="field">
+                        <span>Pet name</span>
+                        <input name="name" required minlength="2" maxlength="80" placeholder="Example: Milo">
+                    </label>
+                    <label class="field">
+                        <span>Animal</span>
+                        <select name="type" required>
+                            <option value="Kucing">Cat</option>
+                            <option value="Anjing">Dog</option>
+                            <option value="Kelinci">Rabbit</option>
+                            <option value="Burung">Bird</option>
+                            <option value="Hamster">Hamster</option>
+                            <option value="Marmut">Guinea pig</option>
+                            <option value="Kura-kura">Turtle</option>
+                            <option value="Lainnya">Other</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span>Breed</span>
+                        <input name="breed" required maxlength="80" placeholder="Example: Domestic Shorthair">
+                    </label>
+                    <label class="field">
+                        <span>Age</span>
+                        <input name="age" required maxlength="40" placeholder="Example: 1 year">
+                    </label>
+                    <label class="field">
+                        <span>Gender</span>
+                        <select name="sex" required>
+                            <option value="Betina">Female</option>
+                            <option value="Jantan">Male</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span>City</span>
+                        <select name="location" required>
+                            <option>Jakarta</option>
+                            <option>Bandung</option>
+                            <option>Yogyakarta</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span>Pet emoji</span>
+                        <input name="emoji" maxlength="8" value="🐾" placeholder="🐾">
+                    </label>
+                    <div class="photo-upload field-full">
+                        <div class="photo-preview" id="photoPreview">
+                            <span id="photoFallback" aria-hidden="true">🐾</span>
+                            <img id="photoPreviewImage" alt="Pet photo preview" hidden>
+                        </div>
+                        <div class="photo-upload-fields">
+                            <label class="field">
+                                <span>Pet photo</span>
+                                <input class="photo-file-input" id="photoInput" name="photo"
+                                    type="file" accept="image/jpeg,image/png,image/webp">
+                            </label>
+                            <p class="photo-help">JPEG, PNG, or WebP · Up to 5 MB</p>
+                            <label class="photo-remove" id="removePhotoWrap" hidden>
+                                <input name="removePhoto" id="removePhoto" type="checkbox">
+                                Remove saved photo
+                            </label>
+                        </div>
+                    </div>
+                    <label class="field field-full">
+                        <span>Description</span>
+                        <textarea name="description" required minlength="10" maxlength="1200"
+                            placeholder="Describe this pet’s personality and needs."></textarea>
+                    </label>
+                </div>
+                <p class="admin-form-message" id="petFormMessage" role="alert"></p>
+                <div class="dialog-actions">
+                    <button class="button secondary" id="cancelPetDialog" type="button">Cancel</button>
+                    <button class="button" type="submit" id="savePetButton">Save pet</button>
+                </div>
+            </form>
+        </dialog>
+
+        <div class="toast" id="toast"></div>
+    </body>
+</html>
